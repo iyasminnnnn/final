@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-xs: 480px;
+  --breakpoint-xxl: 1600px;
+  --font-sans: "Poppins", "Montserrat", "Inter", sans-serif;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Custom scrollbars and generic styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body.light ::-webkit-scrollbar-thumb {
+  background: #d9bda7;
+  border-radius: 4px;
+}
+
+body.dark ::-webkit-scrollbar-thumb {
+  background: #3e332c;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #947051;
+}
+
+body {
+  font-family: var(--font-sans);
+  transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Custom premium glow effects and transitions */
+.premium-glow {
+  box-shadow: 0 0 15px rgba(148, 112, 81, 0.15);
+}
+
+.premium-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.premium-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+body.dark .premium-card:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.35), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+}
+
+/* Swiper Custom Navigation & Pagination Styles */
+.swiper {
+  --swiper-theme-color: #a8a29e !important;
+  /* stone-400 */
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+  background-color: transparent !important;
+  width: auto !important;
+  height: auto !important;
+  border-radius: 0 !important;
+  backdrop-filter: none !important;
+  border: none !important;
+  transition: all 0.2s ease !important;
+  --swiper-navigation-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+.swiper-button-next {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.swiper-button-prev {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.swiper-button-next:hover {
+  background-color: transparent !important;
+  transform: scale(1.1) translateX(3px) !important;
+  --swiper-navigation-color: #ffffff !important;
+}
+
+.swiper-button-prev:hover {
+  background-color: transparent !important;
+  transform: scale(1.1) translateX(-3px) !important;
+  --swiper-navigation-color: #ffffff !important;
+}
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  font-size: 56px !important;
+  font-weight: bold !important;
+}
+
+.swiper-pagination-bullet {
+  background: rgba(255, 255, 255, 0.45) !important;
+  opacity: 1 !important;
+  transition: all 0.3s ease !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: #ffffff !important;
+  width: 22px !important;
+  border-radius: 4px !important;
+}
