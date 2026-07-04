@@ -21,27 +21,74 @@ body,
 }
 
 /* Custom scrollbars and generic styles */
+html {
+  scrollbar-width: thin;
+  transition: scrollbar-color 0.4s ease;
+}
+
+html.light {
+  scrollbar-color: #b8977e #ebd3c0;
+}
+
+html.dark {
+  scrollbar-color: #5e4d42 #2d2520;
+}
+
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 12px;
+  height: 12px;
 }
 
-::-webkit-scrollbar-track {
-  background: transparent;
+/* Light Mode Scrollbar */
+html.light ::-webkit-scrollbar-track,
+.light ::-webkit-scrollbar-track {
+  background: #ebd3c0;
+  border-left: 1px solid rgba(148, 112, 81, 0.15);
 }
 
-body.light ::-webkit-scrollbar-thumb {
-  background: #d9bda7;
-  border-radius: 4px;
+html.light ::-webkit-scrollbar-thumb,
+.light ::-webkit-scrollbar-thumb {
+  background-color: #b8977e;
+  border: 3px solid #ebd3c0;
+  border-radius: 9999px;
+  background-clip: padding-box;
+  transition: background-color 0.2s ease;
 }
 
-body.dark ::-webkit-scrollbar-thumb {
-  background: #3e332c;
-  border-radius: 4px;
+html.light ::-webkit-scrollbar-thumb:hover,
+.light ::-webkit-scrollbar-thumb:hover {
+  background-color: #947051;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #947051;
+html.light ::-webkit-scrollbar-thumb:active,
+.light ::-webkit-scrollbar-thumb:active {
+  background-color: #7d5e44;
+}
+
+/* Dark Mode Scrollbar */
+html.dark ::-webkit-scrollbar-track,
+.dark ::-webkit-scrollbar-track {
+  background: #2d2520;
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+html.dark ::-webkit-scrollbar-thumb,
+.dark ::-webkit-scrollbar-thumb {
+  background-color: #5e4d42;
+  border: 3px solid #2d2520;
+  border-radius: 9999px;
+  background-clip: padding-box;
+  transition: background-color 0.2s ease;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover,
+.dark ::-webkit-scrollbar-thumb:hover {
+  background-color: #c49a74;
+}
+
+html.dark ::-webkit-scrollbar-thumb:active,
+.dark ::-webkit-scrollbar-thumb:active {
+  background-color: #e5b98f;
 }
 
 body {

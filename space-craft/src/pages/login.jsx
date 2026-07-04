@@ -81,7 +81,9 @@ function Login({ setUser, registeredUsers , t}) {
             <label className="flex items-center gap-2 cursor-pointer dark:text-gray-300">
               <input type="checkbox" className="rounded" />{t.rememberMe}
             </label>
-            <span className="font-bold cursor-pointer hover:underline dark:text-white">{t.forgotPassword}?</span>
+            <Link to="/forgotPassword" className="font-bold hover:underline dark:text-white">
+  {t.forgotPassword}?
+</Link>
           </div>
 
           <button 

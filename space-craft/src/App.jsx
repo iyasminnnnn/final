@@ -17,7 +17,10 @@ import { translations } from './components/translates';
 import { Toaster } from 'react-hot-toast';
 import { useSelector } from "react-redux";
 import AdminDashboard from './dashboard/admin';
-
+import ForgotPassword from './pages/forgotPassword';
+import VerifyCode from './pages/verifyCode';
+import ResetPassword from './pages/resetPassword';
+import Contact from './pages/contact';
 function App() {
   const ADMIN_EMAILS = ["admin@spacecraft.com"]; // add whichever emails should have access
   const location = useLocation();
@@ -266,13 +269,35 @@ function ProtectedAdminRoute({ user, children }) {
     <Route path="/account" element={<Account user={user} setUser={setUser} orders={currentOrders} t={t} lang={lang} />} />
     <Route path="/basket" element={<Basket user={user} basket={currentBasket} onUpdateQuantity={handleUpdateQuantity} onRemoveItem={handleRemoveItem} t={t} onMakeOrder={handleMakeOrder} products={translatedProducts} lang={lang} />} />
     <Route path="/orders" element={<Orders user={user} orders={currentOrders} t={t} lang={lang} />} />
+    <Route path="/contact" element={<Contact t={t} />} />
     <Route path="/liked" element={<Liked user={user} favorites={currentFavorites} basket={currentBasket} onUpdateQuantity={handleUpdateQuantity} t={t} products={translatedProducts} lang={lang} />} />
     <Route path="/product/:id" element={<ProductDetail user={user} basket={currentBasket} onUpdateQuantity={handleUpdateQuantity} favorites={currentFavorites} onToggleFavorite={handleToggleFavorite} t={t} products={translatedProducts} lang={lang} />} />
+ <Route path="/forgotPassword" element={
+  <ForgotPassword registeredUsers={registeredUsers} /> 
+} />
+
+<Route path="/verifyCode" element={<VerifyCode />} />
+
+<Route path="/resetPassword" element={
+  <ResetPassword 
+    registeredUsers={registeredUsers} 
+    setRegisteredUsers={setRegisteredUsers} 
+  />
+} />
     <Route
   path="/admin"
   element={
     <ProtectedAdminRoute user={user}>
-      <AdminDashboard lang={lang} t={t} products={products} onAddProduct={handleAddProduct} onDeleteProduct={handleDeleteProduct} />
+      <AdminDashboard
+              lang={lang} t={t}
+              products={products}
+              onAddProduct={handleAddProduct}
+              onDeleteProduct={handleDeleteProduct}
+              registeredUsers={registeredUsers}
+              setRegisteredUsers={setRegisteredUsers}
+              currentUser={user}
+              setCurrentUser={setUser}
+            />
     </ProtectedAdminRoute>
   }
 />

@@ -21,7 +21,7 @@ export const furnitureData = [
     },
     {
       "id": 3,
-      "title": { "en": "Modern Oak Coffee Table", "az": "Müasir palıd jurnal masası", "ru": "Современный журнальный столик из дуба" },
+      "title": { "en": "Modern Oak Sofa", "az": "Müasir palıd jurnal masası", "ru": "Современный журнальный столик из дуба" },
       "price": 149.99,
       "parent": { "en": "Seating", "az": "Oturacaqlar", "ru": "Сиденья" },
       "category": { "en": "Sofas", "az": "Divanlar", "ru": "Диваны" },
@@ -53,7 +53,7 @@ export const furnitureData = [
       "parent": { "en": "Seating", "az": "Oturacaqlar", "ru": "Сиденья" },
       "category": { "en": "Armchairs", "az": "Kreslolar", "ru": "Кресла" },
       "description": { "en": "Experience ultimate comfort with this premium Minimalist armchair, upholstered in durable, easy-to-clean Bouclé Fabric with sturdy support.", "az": "Davamlı, təmizlənməsi asan Bukle parçası ilə örtülmüş və möhkəm dayaq sisteminə malik bu premium Minimalist kreslo ilə son rahatlığı yaşayın.", "ru": "Испытайте максимальный комфорт с этим премиальным минималистичным креслом, обитым прочной, легко чистящейся тканью букле с надежной поддержкой." },
-      "image": "https://dmau.imgix.net/media/catalog/product/g/p/gp1378408_1_1.jpg?auto=compress%2Cformat&ar=1%3A1&trim=color&trimtol=10&fit=fill&fill=solid&fill-color=ffffff&q=70&dpr=1.1&w=435&h=435"
+      "image": "https://nolitaharbour.com/wp-content/uploads/2026/01/sculptural-accent-armchairs-sophisticated-living-rooms-2.webp"
     },
     {
       "id": 7,
@@ -2261,7 +2261,7 @@ export const furnitureData = [
       "parent": { "en": "Textiles", "az": "Tekstil", "ru": "Текстиль" },
       "category": { "en": "Curtains", "az": "Pərdələr", "ru": "Шторы" },
       "description": { "en": "Achieve a perfectly uniform wave effect with these high-quality drapery panels, designed for a smooth, hotel-chic aesthetic.", "az": "Hamar, otel-şık estetik üçün nəzərdə tutulmuş bu yüksək keyfiyyətli pərdə panelləri ilə mükəmməl vahid dalğa effekti əldə edin.", "ru": "Достигните идеально ровного эффекта волны с помощью этих высококачественных шторных панелей, созданных для гладкой эстетики в стиле отельного шика." },
-      "image": "https://www.betta-blinds.com.au/images/curtains/s-wave-curtains.jpg"
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMmmxH2FwVAHp2JbyJfwjR7YxprSSk8x5s-mvS4Y9lx_ts6EmWu2NzS6Ej&s=10"
     },
     {
       "id": 247,

@@ -266,15 +266,31 @@ function Header({ user, lang, setLang, t, searchQuery, setUser, setSearchQuery, 
           </div>
 
           <div
-            className="cursor-pointer transition-transform hover:scale-110 p-1"
-            onClick={() => dispatch(toggleTheme())}
-          >
-            {isDarkMode ? (
-              <IoSunnyOutline className="text-2xl text-yellow-400" />
-            ) : (
-              <MdOutlineNightlight className="text-2xl text-stone-800" />
-            )}
-          </div>
+  className="cursor-pointer transition-transform p-1"
+  onClick={() => dispatch(toggleTheme())}
+>
+  {isDarkMode ? (
+    <motion.div
+      key="sun"
+      initial={{ rotate: 0 }}
+      whileHover={{ rotate: 360 }}
+      transition={{ duration: 0.6, ease: "easeInOut" }}
+      className="flex items-center justify-center"
+    >
+      <IoSunnyOutline className="text-2xl text-yellow-400" />
+    </motion.div>
+  ) : (
+    <motion.div
+      key="moon"
+      initial={{ rotate: 0 }}
+      whileHover={{ rotate: 40 }}
+      transition={{ duration: 0.3, ease: "easeOut" }}
+      className="flex items-center justify-center"
+    >
+      <MdOutlineNightlight className="text-2xl text-stone-800" />
+    </motion.div>
+  )}
+</div>
           {user?.role === 'admin' && (
             <Link
               to="/admin"
@@ -397,7 +413,7 @@ function Header({ user, lang, setLang, t, searchQuery, setUser, setSearchQuery, 
               {activeCategoryData?.sections.map((section, idx) => (
                 <div key={idx} className="flex flex-col">
                   <h3 className="font-extrabold mb-4 text-lg border-b pb-2 text-stone-850 dark:text-stone-300"
-                    style={{ borderColor: isDarkMode ? "#3e332c" : "#eaeaea" }}
+                    style={{ borderColor: isDarkMode ? "#3e332c" : "#d9bda7" }}
                   >
                     {t[getHeadingTranslationKey(section.heading)] || section.heading}
                   </h3>
@@ -431,7 +447,7 @@ function Header({ user, lang, setLang, t, searchQuery, setUser, setSearchQuery, 
             <div
               onClick={handleFeaturedClick}
               className="hidden xl:flex w-[300px] flex-col rounded-2xl overflow-hidden group cursor-pointer border shadow-sm transition-all duration-300 hover:shadow-md"
-              style={{ borderColor: isDarkMode ? "#3e332c" : "#eaeaea" }}
+              style={{ borderColor: isDarkMode ? "#3e332c" : "#d9bda7" }}
             >
               <div className="relative h-[220px] w-full overflow-hidden bg-gray-200">
                 <img
@@ -445,7 +461,7 @@ function Header({ user, lang, setLang, t, searchQuery, setUser, setSearchQuery, 
               </div>
               <div
                 className="p-5 flex flex-col justify-between flex-1"
-                style={{ backgroundColor: isDarkMode ? "#2d2520" : "#fafafa" }}
+                style={{ backgroundColor: isDarkMode ? "#2d2520" : "#faf6f0" }}
               >
                 <div>
                   <h4 className="font-extrabold text-base mb-1 line-clamp-1 text-stone-900 dark:text-white group-hover:text-[#947051] dark:group-hover:text-[#c49a74] transition-colors">
